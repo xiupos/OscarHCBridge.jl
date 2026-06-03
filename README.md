@@ -1,3 +1,80 @@
-# OscarHCBridge
+# OscarHCBridge.jl
 
-[![Build Status](https://github.com/xiupos/OscarHCBridge.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/xiupos/OscarHCBridge.jl/actions/workflows/CI.yml?query=branch%3Amain)
+[日本語](README.ja.md)
+
+> **⚠ EXPERIMENTAL — NO MAINTENANCE GUARANTEE**
+>
+> This package is a temporary bridge and is **not registered** in the Julia General registry.
+> It exists solely to bridge OSCAR.jl polynomial ideals into HomotopyContinuation.jl until
+> the functionality is integrated upstream. Expect breaking changes without notice. Do not
+> depend on it in production code.
+
+A thin bridge between [OSCAR.jl](https://oscar-system.org/) and
+[HomotopyContinuation.jl](https://www.juliahomotopycontinuation.org/) that lets
+you pass polynomial ideals constructed in OSCAR directly to HC.jl for numerical
+computation.
+
+## Installation
+
+```julia
+using Pkg
+Pkg.add(url="https://github.com/xiupos/OscarHCBridge.jl")
+```
+
+## Usage
+
+```julia
+using Oscar
+using OscarHCBridge
+import HomotopyContinuation as HC
+
+R, (x, y) = polynomial_ring(QQ, [:x, :y])
+
+# Solve a zero-dimensional system
+I = ideal(R, [x^2 - 1, y - 1])
+result = hc_solve(I)
+HC.solutions(result)
+# => [[1.0 + 0.0im, 1.0 + 0.0im], [-1.0 + 0.0im, 1.0 + 0.0im]]
+
+# Or pass a vector directly
+result = hc_solve([x^2 - 1, y - 1])
+
+# Numerical irreducible decomposition
+nid = hc_nid([x^2 + y^2 - 1])
+
+# Convert to an HC.System for direct use with HC.jl's native API
+sys = oscar_to_hc_system([x^2 - 1, y - 1])
+HC.solve(sys; show_progress=false)
+```
+
+## API
+
+| Function | Description |
+|---|---|
+| `oscar_to_hc_system(F)` | Convert `Vector{<:MPolyRingElem}` to `HC.System` |
+| `hc_solve(I; kwargs...)` | Solve zero-dimensional `MPolyIdeal` |
+| `hc_solve(F; kwargs...)` | Solve zero-dimensional system from vector |
+| `hc_nid(I; kwargs...)` | Numerical irreducible decomposition of `MPolyIdeal` |
+| `hc_nid(F; kwargs...)` | Numerical irreducible decomposition from vector |
+
+`hc_solve` and `hc_nid` are prefixed to avoid name conflicts with
+`Oscar.solve`. All `kwargs` are forwarded to the underlying HC.jl functions.
+
+For full documentation of the underlying solvers, see:
+- [`solve`](https://www.juliahomotopycontinuation.org/HomotopyContinuation.jl/stable/solve/) — HC.jl solve reference
+- [`nid`](https://www.juliahomotopycontinuation.org/HomotopyContinuation.jl/stable/witness_sets/#Numerical-Irreducible-Decomposition) — numerical irreducible decomposition reference
+
+### Supported coefficient rings
+
+Only `QQ` (rationals) and `ZZ` (integers) are supported. Other coefficient
+rings throw an `ArgumentError`.
+
+### Return types
+
+Return values are native HC.jl types (`HC.Result`,
+`HC.NumericalIrreducibleDecomposition`). No conversion back to OSCAR types is
+performed.
+
+## License
+
+[GPL v3+](LICENSE)

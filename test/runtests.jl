@@ -1,6 +1,7 @@
 using OscarHCBridge
+using Oscar
+import HomotopyContinuation as HC
 using Test
 
-@testset "OscarHCBridge.jl" begin
-    # Write your tests here.
-end
+include("test_conversion.jl")
+include("test_solve.jl")
