@@ -2,12 +2,18 @@
 
 [English](README.md)
 
-> **⚠ 実験的パッケージ — メンテナンス保証なし**
+> **アーカイブ済み — Oscar 本体を使ってください**
 >
-> このパッケージは一時的なブリッジ実装であり、Julia General レジストリには**登録されていません**。
-> OSCAR.jl の多項式イデアルを HomotopyContinuation.jl に渡す機能が上流統合されるまでの
-> 暫定措置として存在します。予告なく破壊的変更が行われる場合があります。
-> プロダクションコードでの使用は推奨しません。
+> Oscar v1.8.0 以降は、この機能を package extension として持っています。
+> HomotopyContinuation.jl を読み込むと有効になります。このリポジトリはもう保守しません。
+>
+> | OscarHCBridge | Oscar |
+> |---|---|
+> | `oscar_to_hc_system(F)` | `HomotopyContinuation.System(F)` |
+> | `hc_solve(I)` | `Oscar.solve_numerical(I)` |
+> | `hc_nid(I)` | `HomotopyContinuation.nid(HomotopyContinuation.System(I))` |
+>
+> Oscar は `QQ` 係数のみ対応します。`ZZ` 係数の多項式は `QQ` 上の環に移してから渡してください。
 
 [OSCAR.jl](https://oscar-system.org/) で構成した多項式イデアルを
 [HomotopyContinuation.jl](https://www.juliahomotopycontinuation.org/) に渡して

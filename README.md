@@ -2,12 +2,18 @@
 
 [日本語](README.ja.md)
 
-> **⚠ EXPERIMENTAL — NO MAINTENANCE GUARANTEE**
+> **ARCHIVED — USE OSCAR INSTEAD**
 >
-> This package is a temporary bridge and is **not registered** in the Julia General registry.
-> It exists solely to bridge OSCAR.jl polynomial ideals into HomotopyContinuation.jl until
-> the functionality is integrated upstream. Expect breaking changes without notice. Do not
-> depend on it in production code.
+> Oscar v1.8.0 and later ship this functionality as a package extension, active when
+> HomotopyContinuation.jl is loaded. This repository is no longer maintained.
+>
+> | OscarHCBridge | Oscar |
+> |---|---|
+> | `oscar_to_hc_system(F)` | `HomotopyContinuation.System(F)` |
+> | `hc_solve(I)` | `Oscar.solve_numerical(I)` |
+> | `hc_nid(I)` | `HomotopyContinuation.nid(HomotopyContinuation.System(I))` |
+>
+> Oscar accepts only `QQ` coefficients: map `ZZ` polynomials to a ring over `QQ` first.
 
 A thin bridge between [OSCAR.jl](https://oscar-system.org/) and
 [HomotopyContinuation.jl](https://www.juliahomotopycontinuation.org/) that lets
